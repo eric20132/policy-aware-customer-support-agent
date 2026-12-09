@@ -26,6 +26,8 @@ approval, and write-result verification.
   order afterward; report uncertainty rather than automatically retrying an
   unconfirmed write.
 - **Product availability:** calculate available variant counts in Python.
+- **Model providers:** select OpenRouter, OpenAI, or Anthropic through environment
+  settings, with configurable model IDs.
 - **Evaluation:** offline regression tests, custom behavioral cases, and a
   bridge to the tau2 retail simulator.
 
@@ -55,6 +57,7 @@ validate eligibility without calling models or executing tools.
 src/customer_support/
 ├── agent/
 │   ├── graph.py                  # Graph assembly and routing
+│   ├── models.py                 # Provider selection and model configuration
 │   ├── state.py                  # Conversation state and typed proposals
 │   ├── prompts.py                # Application grounding rules
 │   ├── tool_schemas.py           # Allowed tools and proposal schemas
@@ -94,8 +97,8 @@ Python tools and retail policy/database/task files.
 Clone this repository and install its dependencies:
 
 ```bash
-git clone --recurse-submodules https://github.com/eric20132/policy-aware-customer-support-agnet.git
-cd policy-aware-customer-support-agnet
+git clone --recurse-submodules https://github.com/eric20132/policy-aware-customer-support-agent.git
+cd policy-aware-customer-support-agent
 uv sync --locked
 cp .env.example .env
 ```
@@ -118,9 +121,10 @@ A GitHub source ZIP does not include submodule contents; use Git for this setup.
 Expected layout:
 
 ```text
-policy-aware-customer-support/
+policy-aware-customer-support-agent/
 ├── .gitmodules
 ├── .env.example
+├── LICENSE
 ├── pyproject.toml
 ├── uv.lock
 ├── src/
@@ -135,7 +139,7 @@ policy-aware-customer-support/
             └── split_tasks.json
 ```
 
-**Run all commands below from the `policy-aware-customer-support` root.** The
+**Run all commands below from the `policy-aware-customer-support-agent` root.** The
 examples use a POSIX shell, such as macOS Terminal, Linux, or WSL. On PowerShell,
 use `Copy-Item .env.example .env` instead of `cp`.
 
@@ -312,11 +316,14 @@ logs are also ignored. Review and redact any output before sharing it separately
 | `TAU2_USER_LLM` or `TAU2_EVAL_LLM` is not configured | Populate both optional variables before running the tau2 evaluation command. |
 | Lockfile is reported as outdated | Check the tau2 revision and dependency files before intentionally regenerating the lockfile. |
 
+## License
+
+This project's original code is licensed under the [MIT License](LICENSE).
+
 ## Attribution
 
 This project implements the LangGraph agent, application authorization and
 data-projection layer, approval workflows, and evaluation bridge. tau2-bench
 provides the retail environment, tools, policy, fixture data, and benchmark
 infrastructure. See its [MIT license](https://github.com/sierra-research/tau2-bench/blob/c06b07dd7c4d4ec61ba6ff9bcdf0b15dd7ef36d4/LICENSE)
-for upstream terms. This attribution does not grant a separate license for this
-repository's original code.
+for upstream terms. The submodule retains its own copyright and license notices.
