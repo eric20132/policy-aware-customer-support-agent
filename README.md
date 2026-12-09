@@ -261,6 +261,12 @@ They do not make model API calls, although the tau2 dependency must be installed
 
 ## Model-based evaluations
 
+For a development case study covering incomplete multi-intent requests,
+simulator termination, provider routing, and the recorded Task 2 comparison,
+see [Failure analysis and evaluation-driven improvements](docs/failure-analysis.md).
+The report distinguishes historical observations from current regression checks
+and explains the limits of the six-trial comparison.
+
 ### Custom behavioral cases
 
 ```bash
