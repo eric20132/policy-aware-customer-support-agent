@@ -1,0 +1,34 @@
+[project]
+name = "policy-aware-customer-support"
+version = "0.1.0"
+description = "A policy-aware LangGraph retail support agent with authorization and human-approved workflows"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "langchain-core>=1.8.4",
+    "langchain-openrouter>=0.3.0",
+    "langgraph>=1.2.24",
+    "python-dotenv>=1.2.4",
+    "tau2",
+]
+
+[tool.uv.sources]
+tau2 = { path = "external/tau2-bench", editable = true }
+
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/customer_support"]
+
+[tool.pytest.ini_options]
+# Collect this project's tests rather than the upstream submodule's test suite.
+testpaths = ["tests"]
+norecursedirs = ["external", ".venv", ".git"]
