@@ -91,11 +91,11 @@ The repository tracks tau2-bench as a **Git submodule** at
 installs that checkout as an editable dependency. The submodule supplies both
 Python tools and retail policy/database/task files.
 
-Replace `YOUR_GITHUB_USERNAME` with the owner of this repository:
+Clone this repository and install its dependencies:
 
 ```bash
-git clone --recurse-submodules https://github.com/YOUR_GITHUB_USERNAME/policy-aware-customer-support.git
-cd policy-aware-customer-support
+git clone --recurse-submodules https://github.com/eric20132/policy-aware-customer-support-agnet.git
+cd policy-aware-customer-support-agnet
 uv sync --locked
 cp .env.example .env
 ```
