@@ -220,7 +220,7 @@ class Tau2LangGraphAgent(HalfDuplexAgent[BridgeState]):
                 msg
                 for msg in reversed(result["messages"])
                 if isinstance(msg, AIMessage)
-                and msg.content
+                and msg.text
                 and not msg.tool_calls
             ),
             None,
@@ -231,4 +231,4 @@ class Tau2LangGraphAgent(HalfDuplexAgent[BridgeState]):
                 "LangGraph completed without an assistant response."
             )
 
-        return AssistantMessage.text(str(last_ai.content)), state
+        return AssistantMessage.text(str(last_ai.text)), state

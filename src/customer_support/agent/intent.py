@@ -111,7 +111,7 @@ class IntentClassifier:
     def __init__(self, llm):
         # Create the structured model once.
         self.structured_llm = llm.with_structured_output(
-            IntentAnalysis
+            IntentAnalysis, method="function_calling"
         )
 
     def classify(

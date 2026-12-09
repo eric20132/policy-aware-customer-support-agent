@@ -112,7 +112,9 @@ def test_classifier_calls_structured_llm_once():
     )
 
     assert result == expected
-    llm.with_structured_output.assert_called_once_with(IntentAnalysis)
+    llm.with_structured_output.assert_called_once_with(
+        IntentAnalysis, method="function_calling"
+    )
     structured_llm.invoke.assert_called_once()
 
     messages = structured_llm.invoke.call_args.args[0]

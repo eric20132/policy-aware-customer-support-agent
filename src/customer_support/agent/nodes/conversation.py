@@ -27,12 +27,11 @@ def make_agent_node(*, llm, intent_classifier, system_prompt: str):
                 msg
                 for msg in state["messages"][:-1]
                 if isinstance(msg, (HumanMessage, AIMessage))
-                and isinstance(msg.content, str)
-                and msg.content.strip()
+                and msg.text.strip()
             ][-4:]
             recent_context = "\n".join(
                 ("Customer: " if isinstance(msg, HumanMessage) else "Agent: ")
-                + msg.content[:500]
+                + msg.text[:500]
                 for msg in recent_turns
             )
 

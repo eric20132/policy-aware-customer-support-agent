@@ -150,7 +150,8 @@ def main():
                 )
                 if (
                     isinstance(message, AIMessage)
-                    and message.content
+                    and message.text
+                    and not message.tool_calls
                 )
             ),
             None,
@@ -159,7 +160,7 @@ def main():
         if last_ai_message:
             print(
                 "\n!!!!!Agent!!!!!:",
-                last_ai_message.content,
+                last_ai_message.text,
             )
 
 

@@ -8,6 +8,7 @@ from datetime import datetime
 from pathlib import Path
 from uuid import uuid4
 
+from dotenv import load_dotenv
 from langchain_core.messages import AIMessage, HumanMessage
 from langgraph.types import Command
 
@@ -38,7 +39,7 @@ def get_final_answer(messages):
     for message in reversed(messages):
         if isinstance(message, AIMessage):
             if not message.tool_calls:
-                return str(message.content)
+                return str(message.text)
 
     return ""
 
@@ -158,6 +159,8 @@ def main():
 
     if args.trials < 1:
         parser.error("--trials must be >= 1")
+
+    load_dotenv(EVAL_DIR.parent / ".env")
 
     cases = json.loads(
         DATASET_PATH.read_text(encoding="utf-8")

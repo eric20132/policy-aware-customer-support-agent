@@ -1,13 +1,11 @@
 """Assembly entry point for the support graph; nodes and business rules live in separate modules."""
 
-import os
-
-from langchain_openrouter import ChatOpenRouter
 from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.graph import START, StateGraph
 from langgraph.prebuilt import tools_condition
 
 from customer_support.agent.intent import IntentClassifier
+from customer_support.agent.models import create_chat_model
 from customer_support.agent.nodes.conversation import make_agent_node
 from customer_support.agent.nodes.tools import make_tools_node
 from customer_support.agent.prompts import build_system_prompt
@@ -40,13 +38,7 @@ def create_agent(adapter=None, llm_model=None, intent_classifier=None):
 
     schemas = build_tool_schemas(adapter)
     if llm_model is None:
-        llm_model = ChatOpenRouter(
-            model=os.getenv(
-                "OPENROUTER_MODEL",
-                "nvidia/nemotron-3-ultra-550b-a55b:free",
-            ),
-            max_retries=2,
-        )
+        llm_model = create_chat_model()
 
     # Use the base model without bound tools for intent classification.
     if intent_classifier is None:

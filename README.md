@@ -80,7 +80,7 @@ src/customer_support/
 
 - Git and [uv](https://docs.astral.sh/uv/getting-started/installation/).
 - Python **3.12** for the documented setup, matching `.python-version`.
-- An OpenRouter API key and a model supporting **tool calling and structured
+- An OpenRouter, OpenAI, or Anthropic API key and a model supporting **tool calling and structured
   output** for interactive use. Unit tests use model doubles and need no API key.
 - The bundled tau2-bench Git submodule, including its `data/` directory.
 
@@ -147,12 +147,46 @@ values loaded from `.env`.
 
 | Variable | Purpose | Required for |
 | --- | --- | --- |
-| `OPENROUTER_API_KEY` | Your OpenRouter credential | CLI and OpenRouter-based evaluations |
-| `OPENROUTER_MODEL` | Agent model ID, in `<provider>/<model_id>` format | CLI and both model-based evaluations |
+| `LLM_PROVIDER` | `openrouter` (default), `openai`, or `anthropic` | Agent provider selection for CLI and both evaluations |
+| `OPENROUTER_API_KEY` | Your OpenRouter credential | Agent when `LLM_PROVIDER=openrouter` |
+| `OPENROUTER_MODEL` | OpenRouter model ID, in `<provider>/<model_id>` format | Optional; defaults to `nvidia/nemotron-3-ultra-550b-a55b:free` |
+| `OPENAI_API_KEY` | Your OpenAI API credential | Agent when `LLM_PROVIDER=openai` |
+| `OPENAI_MODEL` | OpenAI model ID | Optional; defaults to `gpt-4.1-mini` |
+| `ANTHROPIC_API_KEY` | Your Anthropic API credential | Agent when `LLM_PROVIDER=anthropic` |
+| `ANTHROPIC_MODEL` | Claude model ID | Optional; defaults to `claude-sonnet-4-5-20250929` |
 | `TAU2_DATA_DIR` | Data root, default example `external/tau2-bench/data` | Retail data loading |
 | `TAU2_USER_LLM` | Simulator model in LiteLLM format | tau2 evaluation only |
 | `TAU2_EVAL_LLM` | Judge model in LiteLLM format | tau2 evaluation only |
 
+For example, to call OpenAI directly, set these values in `.env`:
+
+```dotenv
+LLM_PROVIDER=openai
+OPENAI_API_KEY=replace_with_your_openai_api_key
+OPENAI_MODEL=gpt-4.1-mini
+```
+
+To call Anthropic's Claude API directly:
+
+```dotenv
+LLM_PROVIDER=anthropic
+ANTHROPIC_API_KEY=replace_with_your_anthropic_api_key
+ANTHROPIC_MODEL=claude-sonnet-4-5-20250929
+```
+
+Only the selected agent provider's key is required. Model IDs can be changed to
+other models supporting tool calling. Intent classification uses structured
+output through function calling across all three providers. Existing `.env`
+files without `LLM_PROVIDER` continue to use OpenRouter. Blank model settings use
+the corresponding default. Missing or blank API keys produce a configuration
+error naming the required variable.
+
+The native integrations use LangChain's [ChatOpenAI](https://docs.langchain.com/oss/python/integrations/chat/openai)
+and [ChatAnthropic](https://docs.langchain.com/oss/python/integrations/chat/anthropic).
+Claude support here means the Anthropic model API.
+
+`TAU2_USER_LLM` and `TAU2_EVAL_LLM` configure the simulator and judge independently
+of `LLM_PROVIDER`; they use LiteLLM model IDs and need their own provider credentials.
 For OpenRouter-backed tau2 evaluation, set both `TAU2_USER_LLM` and
 `TAU2_EVAL_LLM` to `openrouter/<provider>/<model_id>` using real supported IDs.
 The agent's `OPENROUTER_MODEL` uses the ID **without** that additional
@@ -215,9 +249,10 @@ prints a small sample of pending orders. It does not call a model.
 uv run --locked python -m pytest -q
 ```
 
-The local suite passed **80 tests** on December 8, 2026. Tests cover authorization,
+The local suite passed **96 tests** on December 8, 2026. Tests cover authorization,
 intent selection, order projection, policy validation, approval and rejection,
-cancellation and return execution, product counts, and external tool interrupts.
+cancellation and return execution, product counts, external tool interrupts,
+provider configuration, and native OpenAI/Anthropic request and response handling.
 They do not make model API calls, although the tau2 dependency must be installed.
 
 ## Model-based evaluations
